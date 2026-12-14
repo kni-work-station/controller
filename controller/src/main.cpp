@@ -2,8 +2,8 @@
 #include <gn10_can/core/can_bus.hpp>
 #include "driver_esp32_can.hpp"
 
-gn10_can::CANBus can_bus;
 gn10_can::drivers::DriverESP32CAN can_driver;
+gn10_can::CANBus can_bus{can_driver};
 
 /**
  * @brief PS4スティック入力にデッドゾーンを適用し、正規化された値を返す
