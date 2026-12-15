@@ -33,9 +33,20 @@ void setup()
   Serial.println("sucessed to initialize CAN driver!");
 }
 
-void control_arm() {}
+void control_arm()
+{
+}
 
-void control_wheel() {}
+void control_whe_el()
+{
+  // stick
+  int8_t Lstick[2];
+  Lstick[0] = PS4.LStickX();
+  Lstick[1] = PS4.LStickY();
+  int8_t Rstick[2];
+  Rstick[0] = PS4.RStickX();
+  Rstick[1] = PS4.RStickY();
+}
 
 void control_motor1() {}
 
