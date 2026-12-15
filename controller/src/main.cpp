@@ -1,30 +1,26 @@
 #include <Arduino.h>
 #include <gn10_can/core/can_bus.hpp>
 #include "driver_esp32_can.hpp"
+#include "PS4Controller.h"
 
 gn10_can::drivers::DriverESP32CAN can_driver;
 gn10_can::CANBus can_bus{can_driver};
 
-/**
- * @brief PS4スティック入力にデッドゾーンを適用し、正規化された値を返す
- * @param raw    PS4スティックの生値 (-128 ~ 127)
- * @param deadzone_ratio デッドゾーンの比率 (0.0 ~ 1.0)
- * @return デッドゾーン適用済みの正規化値 (-1.0 ~ 1.0)
- */
-static float apply_deadzone(int8_t raw, float deadzone_ratio)
-{
-  const float normalized = raw / 128.0f;
-  if (fabsf(normalized) < deadzone_ratio)
-  {
-    return 0.0f;
-  }
-  return normalized;
-}
-
 void setup()
 {
-  // put your setup code here, to run once:
+  // serial start
   Serial.begin(115200);
+  PS4.begin("address");
+
+  // wait for ps4 controller
+  while (!PS4.isConnected())
+  {
+    Serial.println("Waiting for PS4 controller connection...");
+    delay(500);
+  }
+  Serial.println("PS4 Controller connected.");
+
+  // can connection start
   can_driver.set_pin(25, 26);
   if (!can_driver.begin(1000E3))
   {
@@ -34,11 +30,24 @@ void setup()
       delay(1000);
     }
   }
+  Serial.println("sucessed to initialize CAN driver!");
 }
 
+void control_arm() {}
+
+void control_wheel() {}
+
+void control_motor1() {}
+
+void control_motor2() {}
+
+// send control data
 void loop()
 {
-  // put your main code here, to run repeatedly:
   // 受信フレームを各デバイスに配送
   can_bus.update();
+
+  if (PS4.isConnected())
+  {
+  }
 }
