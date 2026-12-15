@@ -14,7 +14,7 @@ struct ControllerInfomation
     uint8_t motor2_rotate_foward : 1;
     uint8_t motor2_rotate_reverse : 1;
     int8_t stick_right[2]; // 2byte
-    int8_t stick_reft[2];  // 2byte
+    int8_t stick_left[2];  // 2byte
 } __attribute__((__packed__));
 
 static_assert(sizeof(ControllerInfomation) == 5);

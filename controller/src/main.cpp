@@ -2,9 +2,14 @@
 #include <gn10_can/core/can_bus.hpp>
 #include "driver_esp32_can.hpp"
 #include "PS4Controller.h"
+#include "controller_information.hpp"
 
 gn10_can::drivers::DriverESP32CAN can_driver;
 gn10_can::CANBus can_bus{can_driver};
+ControllerInfomation controller_info;
+
+// flag
+bool on_catch = false;
 
 void setup()
 {
@@ -33,11 +38,7 @@ void setup()
   Serial.println("sucessed to initialize CAN driver!");
 }
 
-void control_arm()
-{
-}
-
-void control_whe_el()
+void assign_ps4_data()
 {
   // stick
   int8_t Lstick[2];
@@ -46,11 +47,19 @@ void control_whe_el()
   int8_t Rstick[2];
   Rstick[0] = PS4.RStickX();
   Rstick[1] = PS4.RStickY();
+
+  // servo
+  if (PS4.Triangle() && !on_catch)
+  {
+    controller_info.arm_catch = 1;
+  }
+
+  // stickの値代入
+  controller_info.stick_left[0] = Lstick[0]; // x
+  controller_info.stick_left[1] = Lstick[1]; // y
+  controller_info.stick_right[0] = Rstick[0];
+  controller_info.stick_right[1] = Rstick[1];
 }
-
-void control_motor1() {}
-
-void control_motor2() {}
 
 // send control data
 void loop()
