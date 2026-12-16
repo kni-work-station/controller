@@ -7,9 +7,10 @@
 gn10_can::drivers::DriverESP32CAN can_driver;
 gn10_can::CANBus can_bus{can_driver};
 ControllerInfomation controller_info;
+PS4Controller last_PS4;
 
 // flag
-bool on_catch = false;
+bool hand_catch = false;
 
 void setup()
 {
@@ -40,6 +41,18 @@ void setup()
 
 void assign_ps4_data()
 {
+  // hand for catch
+  const bool torriger = PS4.Circle() && !last_PS4.Circle();
+
+  if (torriger)
+  {
+    hand_catch != hand_catch;
+  }
+
+  // 送信関数を入れる
+  controller_info.arm_catch = hand_catch;
+  controller_info.arm_release = !hand_catch;
+
   // stick
   int8_t Lstick[2];
   Lstick[0] = PS4.LStickX();
@@ -47,12 +60,6 @@ void assign_ps4_data()
   int8_t Rstick[2];
   Rstick[0] = PS4.RStickX();
   Rstick[1] = PS4.RStickY();
-
-  // servo
-  if (PS4.Triangle() && !on_catch)
-  {
-    controller_info.arm_catch = 1;
-  }
 
   // stickの値代入
   controller_info.stick_left[0] = Lstick[0]; // x
