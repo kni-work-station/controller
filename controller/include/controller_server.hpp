@@ -13,7 +13,7 @@ namespace gn10_can
         class ControllerServer : public CANDevice
         {
         public:
-            ControllerServer(CANBus &bus, uint8_t dev_id) : CANDevice(bus, id::id::to_device_type(id::gn::DeviceType::Controller), dev_id)
+            ControllerServer(CANBus &bus, uint8_t dev_id) : CANDevice(bus, id::to_device_type(id::gn::DeviceType::Controller), dev_id)
             {
                 static_assert(sizeof(ControllerData) <= 8, "ControllerData must be 8 bytes or less");
             }
