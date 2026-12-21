@@ -3,10 +3,18 @@
 #include "driver_esp32_can.hpp"
 #include "PS4Controller.h"
 #include "controller_information.hpp"
+#include "controller_server.hpp"
+#include <cstring>
 
+// bus and driver
 gn10_can::drivers::DriverESP32CAN can_driver;
 gn10_can::CANBus can_bus{can_driver};
+
+// devices
+gn10_can::devices::ControllerServer<ControllerInfomation> controller(can_bus, 1);
 ControllerInfomation controller_info;
+
+// ps4 data
 PS4Controller last_PS4;
 
 // flag
@@ -76,5 +84,11 @@ void loop()
 
   if (PS4.isConnected())
   {
+    controller.send_operation_data(controller_info);
+  }
+  else
+  {
+    memset(&controller_info, 0, sizeof(controller_info));
+    controller.send_operation_data(controller_info);
   }
 }
