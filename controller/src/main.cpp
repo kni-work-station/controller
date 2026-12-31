@@ -24,7 +24,7 @@ void setup()
 {
   // serial start
   Serial.begin(115200);
-  PS4.begin("address");
+  PS4.begin("c0:5d:89:88:78:dc");
 
   // wait for ps4 controller
   while (!PS4.isConnected())
