@@ -44,6 +44,11 @@ void setup()
       delay(1000);
     }
   }
+  // controller.get_init(); の前あたり
+  volatile uint32_t *can_ier = (volatile uint32_t *)0x3FF6B010;
+  *can_ier &= ~0x10; // 速度を半分にするビットを解除
+
+  controller.get_init();
   Serial.println("sucessed to initialize CAN driver!");
 }
 
@@ -84,6 +89,7 @@ void loop()
 
   if (PS4.isConnected())
   {
+    assign_ps4_data(); // 追加
     controller.send_operation_data(controller_info);
   }
   else
@@ -91,4 +97,6 @@ void loop()
     memset(&controller_info, 0, sizeof(controller_info));
     controller.send_operation_data(controller_info);
   }
+  Serial.println("loop");
+  delay(10); // 100Hz
 }
